@@ -1,23 +1,35 @@
 #include <stdio.h>
 #include <string.h>
-
+ 
 int main(void)
 {
     char str[100];
     int len;
-    int i;
     char temp;
-
-    scanf("%s", str);
-    len = strlen(str);
-
-    for (i = 0; i < len / 2; i++)
+ 
+    if (scanf("%99s", str) != 1)
     {
-        temp = str[i];
-        str[i] = str[len - 1 - i];
-        str[len - 1 - i] = temp;
+        return 0;
     }
-
+ 
+    len = (int)strlen(str);
+ 
+    if (len > 0)
+    {
+        char *left = str;
+        char *right = str + len - 1;
+ 
+        while (left < right)
+        {
+            temp = *left;
+            *left = *right;
+            *right = temp;
+ 
+            left++;
+            right--;
+        }
+    }
+ 
     printf("%s", str);
     return 0;
 }
